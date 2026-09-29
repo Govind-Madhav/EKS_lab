@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: taskmaster-api
+  labels:
+    app: taskmaster
+    tier: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: taskmaster
+      tier: backend
+  template:
+    metadata:
+      labels:
+        app: taskmaster
+        tier: backend
+    spec:
+      containers:
+      - name: api-container
+        image: public.ecr.aws/docker/library/node:18-alpine
+        command: ["node", "non_existent_server.js"]

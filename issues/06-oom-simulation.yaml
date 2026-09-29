@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: memory-leak-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: memory-leak
+  template:
+    metadata:
+      labels:
+        app: memory-leak
+    spec:
+      containers:
+        - name: leak-container
+          image: public.ecr.aws/docker/library/node:18-alpine
+          command:
+            - node
+            - -e
+            - "const arr = []; setInterval(() => { arr.push(new Array(1e6).fill('memory_drain')); }, 100);"
+          resources:
+            limits:
+              memory: "64Mi"

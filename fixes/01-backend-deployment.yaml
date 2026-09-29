@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: taskmaster-api
+  labels:
+    app: taskmaster
+    tier: backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: taskmaster
+      tier: backend
+  template:
+    metadata:
+      labels:
+        app: taskmaster
+        tier: backend
+    spec:
+      containers:
+      - name: api-container
+        image: public.ecr.aws/docker/library/node:18-alpine
+        command: ["node", "-e", "const http = require('http'); const server = http.createServer((req, res) => { res.writeHead(200, {'Content-Type': 'application/json'}); res.end(JSON.stringify({ status: 'API Operational', timestamp: new Date() })); }); server.listen(3000, () => console.log('API listening on port 3000'));"]
+        ports:
+        - containerPort: 3000

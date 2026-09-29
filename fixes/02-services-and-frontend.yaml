@@ -1,0 +1,48 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: taskmaster-api-service
+spec:
+  type: ClusterIP
+  selector:
+    app: taskmaster
+    tier: backend
+  ports:
+    - port: 3000
+      targetPort: 3000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: taskmaster-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: taskmaster
+      tier: frontend
+  template:
+    metadata:
+      labels:
+        app: taskmaster
+        tier: frontend
+    spec:
+      containers:
+        - name: web-container
+          image: public.ecr.aws/docker/library/nginx:alpine
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: taskmaster-web-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: taskmaster
+    tier: frontend
+  ports:
+    - port: 80
+      targetPort: 80
