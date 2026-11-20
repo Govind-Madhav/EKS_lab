@@ -1,0 +1,8 @@
+﻿Repository: EKS_lab
+Source folder: E:\My projects\EKS_lab
+Date: 2026-11-20 21:16:56
+
+Environment and credential files (restore to this exact repository-relative path):
+
+
+Each path is relative to this repository root. Do not rename it unless an application's setup instructions require a copy.

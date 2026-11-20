@@ -4,15 +4,16 @@ kind: ClusterConfig
 metadata:
   name: taskmaster-eks-cluster
   region: us-east-1
-  version: "1.36"
+  version: "1.31"
 
 managedNodeGroups:
   - name: taskmaster-ng-1
-    instanceType: t3.medium
+    instanceType: t3.micro
     desiredCapacity: 2
     minSize: 1
     maxSize: 4
-    volumeSize: 20
+    volumeSize: 8
+    
     ssh:
       allow: false
     iam:
